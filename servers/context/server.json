@@ -1,13 +1,13 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "com.mavimcloud/processes",
+  "name": "com.mavimcloud/context",
   "title": "Mavim MCP",
   "description": "The context layer that grounds enterprise AI in how your organization really works.",
   "version": "1.0.0",
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://mcp.mavimcloud.com/processes/mcp?Ocp-Apim-Subscription-Key={subscription_key}",
+      "url": "https://mcp.mavimcloud.com/context/mcp?Ocp-Apim-Subscription-Key={subscription_key}",
       "variables": {
         "subscription_key": {
           "description": "Your Mavim subscription key (identifies your Mavim product subscription; sign-in uses your Microsoft account)",

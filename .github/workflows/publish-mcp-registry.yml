@@ -11,10 +11,10 @@ on:
       server:
         description: Server folder under servers/
         required: true
-        default: processes
+        default: context
         type: choice
         options:
-          - processes
+          - context
 
 permissions:
   contents: read

@@ -16,12 +16,12 @@ listing information used by MCP registries and catalogs: descriptions, icons and
 
 | Server | Endpoint | Docs |
 |---|---|---|
-| <img src="icons/mavim-mcp.svg" width="24" /> **Mavim MCP**<br/>The context layer that grounds enterprise AI in how your organization really works. | `https://mcp.mavimcloud.com/processes/mcp` | [servers/processes](servers/processes/README.md) |
+| <img src="icons/mavim-mcp.svg" width="24" /> **Mavim MCP**<br/>The context layer that grounds enterprise AI in how your organization really works. | `https://mcp.mavimcloud.com/context/mcp` | [servers/context](servers/context/README.md) |
 
 Every connection needs two things: a **Microsoft work or school account** (OAuth sign-in) and a **Mavim subscription
 key**, passed as `?Ocp-Apim-Subscription-Key=<your-subscription-key>` on the endpoint or as the `Ocp-Apim-Subscription-Key`
 header. The key identifies your Mavim product subscription for usage limits; it is not used to sign in. See the
-[server documentation](servers/processes/README.md#subscription-key) for details.
+[server documentation](servers/context/README.md#subscription-key) for details.
 
 ## Layout
 

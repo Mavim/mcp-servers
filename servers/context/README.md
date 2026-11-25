@@ -12,11 +12,11 @@ This is a remote [Model Context Protocol](https://modelcontextprotocol.io) serve
 
 | | |
 |---|---|
-| **Endpoint** | `https://mcp.mavimcloud.com/processes/mcp?Ocp-Apim-Subscription-Key=<your-subscription-key>` |
+| **Endpoint** | `https://mcp.mavimcloud.com/context/mcp?Ocp-Apim-Subscription-Key=<your-subscription-key>` |
 | **Transport** | Streamable HTTP |
 | **Authentication** | OAuth 2.1 with Microsoft Entra ID (PKCE, protected-resource metadata, dynamic client registration) |
 | **Subscription key** | Mavim subscription key, `Ocp-Apim-Subscription-Key`, as query parameter or as header (same name for both) |
-| **Registry name** | `com.mavimcloud/processes` ([server.json](server.json)) |
+| **Registry name** | `com.mavimcloud/context` ([server.json](server.json)) |
 
 You sign in with your Microsoft work or school account. You can only see and change the Mavim repositories your account
 has access to. Your organization's Entra ID administrator may need to approve the Mavim application the first time.
@@ -31,8 +31,8 @@ Pass the key in one of two ways. The name is the same for both: `Ocp-Apim-Subscr
 
 | Option | How | Use it with |
 |---|---|---|
-| **Query string** (works everywhere) | `https://mcp.mavimcloud.com/processes/mcp?Ocp-Apim-Subscription-Key=<your-subscription-key>` | All clients, including Microsoft Copilot Studio, Microsoft Foundry and the Azure API Center test console, which cannot send custom headers |
-| **HTTP header** | `Ocp-Apim-Subscription-Key: <your-subscription-key>` with the plain endpoint `https://mcp.mavimcloud.com/processes/mcp` | Clients that support custom headers (VS Code, Claude Code, custom code). Keeps the key out of URLs and logs |
+| **Query string** (works everywhere) | `https://mcp.mavimcloud.com/context/mcp?Ocp-Apim-Subscription-Key=<your-subscription-key>` | All clients, including Microsoft Copilot Studio, Microsoft Foundry and the Azure API Center test console, which cannot send custom headers |
+| **HTTP header** | `Ocp-Apim-Subscription-Key: <your-subscription-key>` with the plain endpoint `https://mcp.mavimcloud.com/context/mcp` | Clients that support custom headers (VS Code, Claude Code, custom code). Keeps the key out of URLs and logs |
 
 Treat the key as a secret: don't commit it to source control or paste it in shared documents. If a key is exposed,
 ask Mavim to regenerate it. Without a valid key the server answers `401 Access denied due to missing subscription key`
@@ -57,7 +57,7 @@ Replace `<your-subscription-key>` with your key in the examples below.
   "servers": {
     "mavim-mcp": {
       "type": "http",
-      "url": "https://mcp.mavimcloud.com/processes/mcp",
+      "url": "https://mcp.mavimcloud.com/context/mcp",
       "headers": {
         "Ocp-Apim-Subscription-Key": "${input:mavim-subscription-key}"
       }
@@ -70,12 +70,12 @@ Replace `<your-subscription-key>` with your key in the examples below.
 
 ```bash
 claude mcp add --transport http mavim-mcp \
-  https://mcp.mavimcloud.com/processes/mcp \
+  https://mcp.mavimcloud.com/context/mcp \
   --header "Ocp-Apim-Subscription-Key: <your-subscription-key>"
 ```
 
 **Microsoft Copilot Studio**: add a new *Model Context Protocol* tool with the server URL
-`https://mcp.mavimcloud.com/processes/mcp?Ocp-Apim-Subscription-Key=<your-subscription-key>`, choose
+`https://mcp.mavimcloud.com/context/mcp?Ocp-Apim-Subscription-Key=<your-subscription-key>`, choose
 *Streamable* and *OAuth 2.0* with dynamic discovery.
 
 **Microsoft Foundry agents**: add an MCP tool with the same URL including `?Ocp-Apim-Subscription-Key=<your-subscription-key>`.
