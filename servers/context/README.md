@@ -2,11 +2,9 @@
 
 <img src="../../icons/mavim-mcp.svg" alt="Mavim MCP" width="96" />
 
-**The context layer that grounds enterprise AI in how your organization really works.**
+**Mavim MCP is the context layer that grounds enterprise AI in how your organization really works, built on Mavim’s Digital Twin of an Organization (DTO).**
 
-Mavim MCP turns your enterprise operating model into AI-ready context. Connect agents via MCP to Mavim’s structured
-knowledge of processes, roles, systems, data, risks, controls, requirements, and strategic objectives, grounding AI in
-the context of your organization.
+It turns your enterprise operating model into AI-ready context: agents can read and update Mavim’s structured knowledge of processes, roles, systems, data, risks, controls, requirements and strategic objectives (repositories, topics, fields, relationships, charts and reports), and generate context-aware answers from Mavim repository data.
 
 This is a remote [Model Context Protocol](https://modelcontextprotocol.io) server for [Mavim](https://www.mavim.com).
 

@@ -2,11 +2,9 @@
 
 <img src="icons/mavim-mcp.svg" alt="Mavim MCP" width="96" />
 
-**The context layer that grounds enterprise AI in how your organization really works.**
+**Mavim MCP is the context layer that grounds enterprise AI in how your organization really works, built on Mavim’s Digital Twin of an Organization (DTO).**
 
-Mavim MCP turns your enterprise operating model into AI-ready context. Connect agents via MCP to Mavim’s structured
-knowledge of processes, roles, systems, data, risks, controls, requirements, and strategic objectives, grounding AI in
-the context of your organization.
+It turns your enterprise operating model into AI-ready context: agents can read and update Mavim’s structured knowledge of processes, roles, systems, data, risks, controls, requirements and strategic objectives (repositories, topics, fields, relationships, charts and reports), and generate context-aware answers from Mavim repository data.
 
 ## About this repository
 
@@ -16,7 +14,7 @@ listing information used by MCP registries and catalogs: descriptions, icons and
 
 | Server | Endpoint | Docs |
 |---|---|---|
-| <img src="icons/mavim-mcp.svg" width="24" /> **Mavim MCP**<br/>The context layer that grounds enterprise AI in how your organization really works. | `https://mcp.mavimcloud.com/context/mcp` | [servers/context](servers/context/README.md) |
+| <img src="icons/mavim-mcp.svg" width="24" /> **Mavim MCP**<br/>The DTO-based context layer that grounds enterprise AI in how your organization really works. | `https://mcp.mavimcloud.com/context/mcp` | [servers/context](servers/context/README.md) |
 
 Every connection needs two things: a **Microsoft work or school account** (OAuth sign-in) and a **Mavim subscription
 key**, passed as `?Ocp-Apim-Subscription-Key=<your-subscription-key>` on the endpoint or as the `Ocp-Apim-Subscription-Key`
