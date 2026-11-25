@@ -1,5 +1,15 @@
 # Mavim MCP
 
+<img src="icons/mavim-mcp.svg" alt="Mavim MCP" width="96" />
+
+**The context layer that grounds enterprise AI in how your organization really works.**
+
+Mavim MCP turns your enterprise operating model into AI-ready context. Connect agents via MCP to Mavim’s structured
+knowledge of processes, roles, systems, data, risks, controls, requirements, and strategic objectives, grounding AI in
+the context of your organization.
+
+## About this repository
+
 Public metadata for the remote [Model Context Protocol](https://modelcontextprotocol.io) servers hosted by
 [Mavim](https://www.mavim.com). The servers run on Mavim Cloud; this repository contains no server code. It holds the
 listing information used by MCP registries and catalogs: descriptions, icons and `server.json` registry entries.
