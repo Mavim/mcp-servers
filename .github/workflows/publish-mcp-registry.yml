@@ -1,0 +1,44 @@
+name: Publish to MCP Registry
+
+# Publishes servers/<server>/server.json to the official MCP Registry (registry.modelcontextprotocol.io).
+# Namespace com.mavimcloud/* is verified by the DNS TXT record on mavimcloud.com; the matching Ed25519
+# private key (hex) is the repository secret MCP_REGISTRY_PRIVATE_KEY.
+# Raise "version" in server.json before running: a version can only be published once.
+
+on:
+  workflow_dispatch:
+    inputs:
+      server:
+        description: Server folder under servers/
+        required: true
+        default: processes
+        type: choice
+        options:
+          - processes
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install mcp-publisher
+        run: |
+          curl -sSL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
+          ./mcp-publisher --help > /dev/null
+
+      - name: Validate
+        working-directory: servers/${{ inputs.server }}
+        run: ../../mcp-publisher validate
+
+      - name: Log in (DNS, mavimcloud.com)
+        env:
+          MCP_REGISTRY_PRIVATE_KEY: ${{ secrets.MCP_REGISTRY_PRIVATE_KEY }}
+        run: ./mcp-publisher login dns --domain mavimcloud.com --private-key "$MCP_REGISTRY_PRIVATE_KEY"
+
+      - name: Publish
+        working-directory: servers/${{ inputs.server }}
+        run: ../../mcp-publisher publish

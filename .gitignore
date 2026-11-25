@@ -1,0 +1,9 @@
+# Registry signing keys must never be committed
+*.pem
+*.key
+.mcpregistry_*
+mcp-publisher
+mcp-publisher.exe
+
+# Local exports (e.g. VS Code Markdown -> HTML)
+*.html
