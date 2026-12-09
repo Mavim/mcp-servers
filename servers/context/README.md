@@ -40,7 +40,9 @@ before the sign-in starts.
 
 Replace `<your-subscription-key>` with your key in the examples below.
 
-**VS Code** (`mcp.json`): VS Code prompts for the key once and stores it securely.
+**VS Code** (`mcp.json`): VS Code prompts for the key once and stores it securely. Installing from the MCP Registry
+(`com.mavimcloud/context`) sets this up for you: the registry entry declares the key as the `Ocp-Apim-Subscription-Key`
+header, so it stays out of the URL.
 
 ```json
 {
