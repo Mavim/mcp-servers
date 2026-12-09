@@ -7,14 +7,15 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://mcp.mavimcloud.com/context/mcp?Ocp-Apim-Subscription-Key={subscription_key}",
-      "variables": {
-        "subscription_key": {
+      "url": "https://mcp.mavimcloud.com/context/mcp",
+      "headers": [
+        {
+          "name": "Ocp-Apim-Subscription-Key",
           "description": "Your Mavim subscription key (identifies your Mavim product subscription; sign-in uses your Microsoft account)",
           "isRequired": true,
           "isSecret": true
         }
-      }
+      ]
     }
   ]
 }
